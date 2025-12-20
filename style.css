@@ -1,19 +1,47 @@
-.box{
+/* .b1{
     margin-top:calc(50vh - 100px);
-    margin-left:calc(50vw - 100px);
+    margin-left:calc(99vw - 100px);
     background-color: blue;
     height: 100px;
     width: 100px;
     border: 2px solid burlywood;
-    border-radius: 50%;
-    position:relative;
-    animation:box-position 1s  linear infinite;
+    border-radius: 0%;
+    position:absolute;
+    animation: alternate infinite box-position-2 3s ;
+    transform: translateX(0) scale(1);
+    transition: transform 0.5s ease-in-out, opacity 0.5s ease-in-out;
 }
 
-/* .box:hover{
-    animation:box-position 3s  linear infinite ; */
 
-@keyframes box-position{
+.b2{
+    margin-top:calc(50vh - 100px);
+    margin-right:calc(50vw - 100px);
+    background-color: blue;
+    height: 100px;
+    width: 100px;
+    border: 2px solid burlywood;
+    border-radius: 0%;
+    position:absolute;
+    animation: alternate infinite box-position-1 3s ;
+    transform: translateX(0) scale(1);
+    transition: transform 0.5s ease-in-out, opacity 0.5s ease-in-out;
+}
+
+:root{
+    background-color:blanchedalmond;
+}
+
+
+@keyframes box-position-1{
+    from{
+        top:0px;
+        left:0px;
+    }
+    to{ */
+        /* top:0px;
+        left:50vw;
+    } */
+
     /* 0%{
         top:0vh;
         left:0vw;
@@ -34,11 +62,60 @@
         top:0vh;
         left:calc(100vw - 100px)
     } */
+/* }
+
+@keyframes box-position-2{
     from{
         top:0px;
         left:0px;
     }
     to{
-        transform: scale(2);
+        top:0px;
+        right:50vw;
     }
+} */
+
+.b1, .b2{
+    position: absolute;
+    top: 50%;
+    width: 100px;
+    height: 100px;
+    background-color: blue;
+    border: 2px solid burlywood;
+    transform: translateY(-50%);
+    will-change: transform;
+}
+
+/* Right moving box */
+.b1{
+    left: 0;
+    animation: move-right 3s ease-in-out infinite alternate;
+}
+
+/* Left moving box */
+.b2{
+    right: 0;
+    animation: move-left 3s ease-in-out infinite alternate;
+}
+
+@keyframes move-right{
+    from{
+        transform: translate(0, -50%);
+    }
+    to{
+        transform: translate(calc(100vw - 100px), -50%);
+    }
+}
+
+@keyframes move-left{
+    from{
+        transform: translate(0, -50%);
+    }
+    to{
+        transform: translate(calc(-100vw + 100px), -50%);
+    }
+}
+
+:root{
+    background-color: blanchedalmond;
 }
