@@ -86,16 +86,20 @@
     will-change: transform;
 }
 
+.b1{
+    background-color: red;
+}
+
 /* Right moving box */
 .b1{
     left: 0;
-    animation: move-right 3s ease-in-out infinite alternate;
+    animation: move-right 3s ease-in-out 1 alternate;
 }
 
 /* Left moving box */
 .b2{
     right: 0;
-    animation: move-left 3s ease-in-out infinite alternate;
+    animation: move-left 3s ease-in-out 1 alternate;
 }
 
 @keyframes move-right{
